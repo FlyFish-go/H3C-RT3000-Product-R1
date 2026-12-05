@@ -16,6 +16,8 @@
 <p>OpenClash、PassWall（<code>opkg install h3c-passwall</code>）、Tailscale、AdGuard Home、Argon 主题设置。代理插件需要 U-Boot 的大分区。Proxy plugins need the U-Boot merged single-system layout.</p>
 <p>校园网改 UA：<code>opkg install h3c-campus</code> 一步装好 UAmask（常用浏览器 UA、绕过内网地址，认证页面照常打开）、出口 TTL 改为 64，并关闭 NSS 加速（否则 TTL 规则只对每条连接的前几个包生效）；卸载即还原。标准双系统也装得下。UA3F（<code>opkg install ua3f</code>）约 17 MB，需要大分区。
 Campus networks: <code>opkg install h3c-campus</code> sets up UAmask (common browser User-Agent, private and campus addresses bypassed so the login portal keeps working), TTL 64 on WAN and turns NSS acceleration off (accelerated flows would skip the TTL rule); removing it undoes this. Fits the standard dual-system layout. UA3F (<code>opkg install ua3f</code>) is about 17 MB and needs the merged layout.</p>
+<p>异地组网：<code>opkg install luci-app-easytier luci-i18n-easytier-zh-cn</code> 装好 EasyTier 2.6.4（不含网页控制台，约 8.5 MB，标准双系统装得下），在“VPN → EasyTier”里设置。
+Remote access: <code>opkg install luci-app-easytier luci-i18n-easytier-zh-cn</code> installs EasyTier 2.6.4 (no web console, about 8.5 MB, fits the standard dual-system layout); configure it under VPN → EasyTier.</p>
 <ul><li><a href="extra/Packages">extra/Packages</a></li></ul>
 <h2>在线更新 / online update</h2>
 <ul><li><a href="update/update.json">update/update.json</a>（签名 / signature: update.json.sig）</li></ul>
