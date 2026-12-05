@@ -1,3 +1,22 @@
+Package: UAmask
+Version: 0.4.3-1
+Depends: libc, luci-compat
+Conflicts: ua3f-tproxy, ua3f-tproxy-ipt, UAmask-ipt
+Source: package/rt3000-extra/uamask
+SourceName: UAmask
+License: GPL-3.0-only
+LicenseFiles: LICENSE
+Section: net
+SourceDateEpoch: 1763724957
+URL: https://github.com/Zesuy/UA-Mask
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 2081204
+Filename: UAmask_0.4.3-1_arm_cortex-a7_neon-vfpv4.ipk
+Size: 2079354
+SHA256sum: 76fe4a1be66f313b1f6d1080cbfd2de434d8a627e68b073f49a54d11f7479389
+Description:  Transparent proxy that rewrites the HTTP User-Agent (UA-Mask v0.4.3).
+ Uses iptables (fw3) on QSDK.
+
 Package: adguardhome
 Version: 0.107.80-1
 Depends: libc, ca-bundle
@@ -67,6 +86,25 @@ Filename: geoview_0.2.9-1_arm_cortex-a7_neon-vfpv4.ipk
 Size: 3236772
 SHA256sum: ce0e9aa950bc3abe7e70492037b95ac52fad9de370d85cb02981f4530ffd188e
 Description:  geoview is a handy tool to extract useful information from geo* files.
+
+Package: h3c-campus
+Version: 1-1
+Depends: libc, UAmask, iptables-mod-ipopt
+Source: package/rt3000-extra/h3c-campus
+SourceName: h3c-campus
+License: GPL-2.0-only
+Section: net
+SourceDateEpoch: 1796457600
+Architecture: all
+Installed-Size: 1756
+Filename: h3c-campus_1-1_all.ipk
+Size: 2894
+SHA256sum: ad2d6f414409dfa85936a4ca07cc09c5ba72866cc10b5200adef4b0eb05e962d
+Description:  Campus network in one step (H3C Magic): UAmask on with a common
+ browser User-Agent, private and campus addresses bypassed so the login portal
+ keeps working, TTL 64 on everything that leaves through WAN, NSS acceleration
+ off (accelerated flows would skip the TTL rule). Removing it undoes the TTL
+ rule and turns acceleration back on.
 
 Package: h3c-passwall
 Version: 1-1
@@ -373,6 +411,25 @@ Filename: tcping_0.3-1_arm_cortex-a7_neon-vfpv4.ipk
 Size: 3989
 SHA256sum: 832bd3ccca5d80a5de3c8498565e47b125b0ebcbd7fd41fe48bbf70c967df52d
 Description:  tcping measures the latency of a tcp-connection
+
+Package: ua3f
+Version: 3.7.0-1
+Depends: libc, luci-compat, ipset, iptables, iptables-mod-tproxy, iptables-mod-extra, iptables-mod-ipopt, iptables-mod-conntrack-extra, kmod-nf-conntrack-netlink
+Source: package/rt3000-extra/ua3f
+SourceName: ua3f
+License: GPL-3.0-only
+LicenseFiles: LICENSE
+Section: net
+SourceDateEpoch: 1790865403
+URL: https://github.com/SunBK201/UA3F
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 6709273
+Filename: ua3f_3.7.0-1_arm_cortex-a7_neon-vfpv4.ipk
+Size: 6700621
+SHA256sum: 3dcbaad7ecef94788f73d77f4ad7462aec3583dc5b653c19eea3eda04877ee48
+Description:  Advanced HTTP rewriting proxy (UA3F v3.7.0). On the QSDK kernel the
+ NFQUEUE based features are not available; TPROXY and REDIRECT modes work.
+ About 17 MB: needs the merged 80 MiB layout. On the standard layout use UAmask.
 
 Package: v2ray-geoip
 Version: 202611050019.1
